@@ -1,52 +1,9 @@
-// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
-
-contract EigenTapiz {
-
-    // --- Ω persistente ---
-    struct Estado {
-        uint256 tiempo;
-        string nota;
-        int256 intensidad; // eco del "lambda"
-    }
-
-    Estado[] public omega;
-
-    // --- nodos (activos como primos) ---
-    string[] public activos;
-
-    // --- tapiz (relaciones emergentes) ---
-    mapping(uint256 => mapping(uint256 => int256)) public T;
-
-    // --- eventos (huellas del sistema) ---
-    event NodoCreado(uint256 id, string nombre);
-    event RelacionActualizada(uint256 i, uint256 j, int256 valor);
-    event EstadoRegistrado(uint256 tiempo, string nota, int256 intensidad);
-
-    // --- agregar activo ---
-    function agregarActivo(string memory nombre) public {
-        activos.push(nombre);
-        emit NodoCreado(activos.length - 1, nombre);
-    }
-
-    // --- escribir en el tapiz ---
-    function escribirRelacion(uint256 i, uint256 j, int256 valor) public {
-        T[i][j] = valor;
-        emit RelacionActualizada(i, j, valor);
-    }
-
-    // --- registrar estado Ω ---
-    function registrarEstado(string memory nota, int256 intensidad) public {
-        omega.push(Estado(block.timestamp, nota, intensidad));
-        emit EstadoRegistrado(block.timestamp, nota, intensidad);
-    }
-
-    // --- lectura libre ---
-    function verActivos() public view returns (string[] memory) {
-        return activos;
-    }
-
-    function verEstado(uint256 index) public view returns (Estado memory) {
-        return omega[index];
-    }
-}
+~ $ python -c "import sys; sys.path.insert(0,'lab/nomas/oficina_mia'); sys.path.insert(0,'lab/core/tapiz-layer/tapiz-core/core'); import aquiles, rectae; t=aquiles.generar_tapiz(100); print(rectae.validar_firma_tapiz(t))"
+Tapiz: 100 filas, 545 celdas, total=149330            base 40.91872 -> y=40.9187520121 |zeta|=0.001028 <--- MEJOR
+base 14.13473 -> y=14.1347581417 |zeta|=0.001030
+base 32.93506 -> y=32.9350945877 |zeta|=0.001115
+base 30.42488 -> y=30.4249091259 |zeta|=0.001187
+base 21.02204 -> y=21.0220726388 |zeta|=0.001216
+base 25.01086 -> y=25.0108905801 |zeta|=0.001505
+base 37.58618 -> y=37.5862111588 |zeta|=0.002177      {'tapiz_filas': 100, 'mejor_base': 40.9187190121475, 'y': 40.9187520121475, 'zeta_abs': 0.0010281297902581012, 'es_firma_valida': True}
+~ $
